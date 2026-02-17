@@ -1,0 +1,100 @@
+📋 Aim & Requirements
+
+Aim: To create a static website, containerize it using Docker with Nginx, build and run the image, and use Git/GitHub for version control.
+
+Prerequisites:
+
+
+Git installed.
+
+
+Docker installed.
+
+
+GitHub account.
+
+🛠️ Phase 1: Create the Website & Git Setup
+First, we set up the project locally and initialize version control.
+
+
+Project Folder: * mkdir static-website-docker.
+
+
+cd static-website-docker.
+
+
+Initialize Git: Run git init to start tracking your changes.
+
+
+Create index.html: Create this file and add a simple heading and paragraph:
+
+HTML
+<!DOCTYPE html>
+<html>
+<head><title>My Static Website</title></head>
+<body>
+    <h1>Welcome to My Static Website</h1>
+    <p>This website is served using Docker and Nginx.</p>
+</body>
+</html>
+``` [cite: 133, 134, 135, 136, 138, 139, 140, 141, 142]
+
+🐳 Phase 2: Dockerize with Nginx
+Nginx is a powerful tool used to serve web content. We will use it as our base image.
+
+
+Create the Dockerfile: Create a file named Dockerfile (no extension) with these lines:
+
+
+FROM nginx:latest (Use the latest Nginx image).
+
+
+COPY index.html /usr/share/nginx/html/index.html (Put your website file into Nginx's default folder).
+
+
+EXPOSE 80 (Inform Docker the container listens on port 80).
+
+Commit Changes:
+
+
+git add ..
+
+
+git commit -m "Added static website and Dockerfile".
+
+🚀 Phase 3: Push to GitHub
+Before building the image, upload your code to GitHub as required by the lab.
+
+Create a new repository on GitHub named static-website-docker.
++1
+
+Connect and Push:
+
+PowerShell
+git branch -M main
+git remote add origin https://github.com/Akashsubramanian123/static-website-docker.git
+git push -u origin main
+[cite_start]``` [cite: 163, 164, 165]
+*(Replace `your-username` with your actual GitHub name).*
+
+🏃 Phase 4: Build and Run
+Now, turn your code into a container and view it in your browser.
+
+
+Build the Image: docker build -t static-website ..
+
+
+Run the Container: docker run -d -p 8080:80 static-website.
+
+This maps your computer's port 8080 to the container's port 80.
+
+
+Access: Open your browser and go to http://localhost:8080.
+
+Checklist for Lab Record:
+
+Take a screenshot of your GitHub repository page.
+
+Take a screenshot of the Docker build output and docker ps (showing the running container).
+
+Capture the Website in the browser.
